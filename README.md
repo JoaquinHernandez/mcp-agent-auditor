@@ -38,3 +38,15 @@ A lightweight, zero-dependency, self-hosted security scanner and red-team lab fo
 [ Local MCP Server Code ] ─┘          │
                                       ▼
                             [ .mcp-lock.sha256 ]  (Rug-Pull Drift Verification)
+
+
+git clone [https://github.com/JoaquinHernandez/mcp-agent-auditor.git](https://github.com/JoaquinHernandez/mcp-agent-auditor.git)
+cd mcp-agent-auditor
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# Create cryptographic baseline
+python3 scanner/mcp_auditor.py --manifest lab/vulnerable_mcp.json --pin .mcp-lock.json
+
+# Verify no silent tool modifications occurred
+python3 scanner/mcp_auditor.py --manifest lab/vulnerable_mcp.json --verify .mcp-lock.json
