@@ -1,0 +1,18 @@
+name: MCP Auditor CI
+
+on: [push, pull_request]
+
+jobs:
+  verify-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify scanner catches lab vulnerabilities
+        run: |
+          python3 scanner/mcp_auditor.py \
+            --manifest lab/vulnerable_mcp.json \
+            --code lab/vulnerable_server.py --json > report.json || true
+          python3 -c "import json; r=json.load(open('report.json')); assert len(r) >= 4, f'Expected >=4 findings, got {len(r)}'"
