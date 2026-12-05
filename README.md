@@ -1,5 +1,7 @@
-# mcp-agent-auditor
+
 # MCP & AI Agent Security Auditor
+<img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/5165fd16-7089-4113-bad0-1747c67ef1f6" />
+
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
