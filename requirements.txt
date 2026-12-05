@@ -1,0 +1,2 @@
+# Core scanner uses Python 3.11+ standard library only.
+pytest>=8.0.0
